@@ -129,7 +129,7 @@
     STOPS.forEach(function (s) { $("portlist").appendChild(h("li", {}, [s[0] + " ", h("span", { text: s[1] })])); });
     if (!window.L) { $("routemap").textContent = "The map needs an internet connection to load."; return; }
     var map = L.map("routemap", { scrollWheelZoom: false }).setView([20, 120], 4);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 10, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 10, attribution: "Tiles &copy; Esri" }).addTo(map);
     var pts = STOPS.map(function (s) { return [s[2], s[3]]; });
     L.polyline(pts, { color: "#0f766e", weight: 3, dashArray: "6 6" }).addTo(map);
     STOPS.forEach(function (s, i) {
@@ -139,7 +139,8 @@
       pop.appendChild(b); pop.appendChild(document.createElement("br")); pop.appendChild(document.createTextNode(s[1]));
       m.bindPopup(pop);
     });
-    map.fitBounds(L.latLngBounds(pts).pad(0.15));
+    var fit = function () { map.invalidateSize(); map.fitBounds(L.latLngBounds(pts).pad(0.15)); };
+    fit(); window.addEventListener("load", fit);
   }
 
   /* ---------- ports ---------- */
