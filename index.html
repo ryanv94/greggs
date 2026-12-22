@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fae the Tay tae Tokyo | 2027 Cruise</title>
+<meta name="description" content="Planning site for the October 2027 Celebrity Millennium cruise: Japan, Taiwan, Hong Kong, Vietnam and Singapore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1b33'/%3E%3Cpath d='M5 21h22l-3 5H8z' fill='%232dd4bf'/%3E%3Cpath d='M9 21v-6h14v6M13 15v-4h6v4' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top" id="top">
+  <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top">Tay tae Tokyo</a>
+    <div class="links" id="navlinks">
+      <a href="#overview">Overview</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#map">Map</a>
+      <a href="#ports">Ports</a>
+      <a href="#travel">Travel</a>
+      <a href="#budget">Budget</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#prep">Prep</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">October 2027 &middot; 40th Cruise &middot; Celebrity Millennium</p>
+      <h1>Fae the Tay tae Tokyo!</h1>
+      <p class="lede">Japan, Taiwan, Hong Kong, Vietnam and Singapore. Fifteen nights, eight ports, four of us: Andy, Elaine, Roisin and Gregor.</p>
+      <div class="facts" id="facts"></div>
+      <div class="count" id="countdown" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="overview" class="wrap sec">
+    <h2>State of play</h2>
+    <div class="two">
+      <div class="card">
+        <h3 class="ok">Booked &amp; confirmed</h3>
+        <ul class="rows" id="confirmed"></ul>
+      </div>
+      <div class="card">
+        <h3 class="todo">Still to book &amp; plan</h3>
+        <ul class="rows" id="tobook"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="itinerary" class="wrap sec">
+    <h2>Day-by-day itinerary</h2>
+    <p class="sub">Change the flight dates and the pre- and post-cruise days update. Click a day for details.</p>
+    <div class="toggles">
+      <div class="seg" role="group" aria-label="Outbound date" id="seg-out"></div>
+      <div class="seg" role="group" aria-label="Return" id="seg-ret"></div>
+    </div>
+    <div class="chips" id="filters" role="group" aria-label="Filter days"></div>
+    <ol class="days" id="days"></ol>
+  </section>
+
+  <section id="map" class="wrap sec">
+    <h2>The route</h2>
+    <div id="routemap" class="routemap" role="img" aria-label="Map of the cruise route from Tokyo to Singapore"></div>
+    <ol class="portlist" id="portlist"></ol>
+  </section>
+
+  <section id="ports" class="wrap sec">
+    <h2>Port guides</h2>
+    <p class="sub">What's in the deck, plus extra suggestions. Details like opening times and prices change, so check them closer to the date.</p>
+    <div class="tabs" id="port-tabs" role="tablist"></div>
+    <div id="port-body" class="card portbody" role="tabpanel"></div>
+  </section>
+
+  <section id="travel" class="wrap sec">
+    <h2>Flights &amp; hotels</h2>
+    <h3>Outbound: Glasgow to Tokyo</h3>
+    <div class="cards3" id="out-flights"></div>
+    <h3>Return: Singapore to Glasgow</h3>
+    <p class="sub">Guide: £820–£1,050 per person open-jaw. The flight time sets whether you need one or two hotel nights.</p>
+    <div class="cards3" id="ret-flights"></div>
+    <div class="note"><strong>Layover sweet spot:</strong> aim for 90 minutes to 3 hours. Both Haneda (~40 min) and Narita (~75 min) have direct limousine buses to major hotels.</div>
+
+    <h3>Tokyo hotels: 2 twin rooms, target ~£1,200</h3>
+    <div class="cards3" id="tokyo-hotels"></div>
+    <div class="note"><strong>Why twin rooms:</strong> standard Japanese doubles are tiny. Two twins give floor space for four big suitcases and two bathrooms. Andy &amp; Elaine can choose a double instead.</div>
+
+    <h3>Singapore hotels: 2 rooms, £400 cap</h3>
+    <div class="cards3" id="sg-hotels"></div>
+    <div class="note">Singapore adds about 20% (10% service and 9% GST) at checkout.</div>
+  </section>
+
+  <section id="budget" class="wrap sec">
+    <h2>Budget</h2>
+    <p class="sub">Starts from the deck's numbers. Move the inputs to see what changes. Everything is in pounds.</p>
+    <div class="budget">
+      <div class="inputs card" id="budget-inputs"></div>
+      <div class="out">
+        <div class="stats" id="budget-stats"></div>
+        <div class="card">
+          <h3>Where the money goes</h3>
+          <div class="bar" id="budget-bar" role="img" aria-label="Budget split"></div>
+          <ul class="legend" id="budget-legend"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="note">The cruise fare covers the all-inclusive package and gratuities. Spending money is yours to add and isn't part of the deck's total.</div>
+  </section>
+
+  <section id="decisions" class="wrap sec">
+    <h2>Decisions</h2>
+    <p class="sub">Pick who you are, then vote. Votes stay in your own browser. To compare, press <em>Share my votes</em> and send the link to the others. Opening a link adds that person's votes to your board.</p>
+    <div class="who">
+      <label for="who">I'm</label>
+      <select id="who"></select>
+      <button class="btn" id="share">Share my votes</button>
+      <button class="btn ghost" id="clearvotes">Reset all votes</button>
+      <span class="msg" id="votemsg" role="status"></span>
+    </div>
+    <div class="decs" id="decs"></div>
+  </section>
+
+  <section id="prep" class="wrap sec">
+    <h2>Prep checklist</h2>
+    <p class="sub">Ticks are saved on this device.</p>
+    <div class="cards3" id="checklist"></div>
+    <div class="note"><strong>Key dates:</strong> the cruise ends 21 Oct 2027, so passports must be valid past April 2028.</div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Built from the planning deck. Suggestions marked as extras are additions to check before you rely on them.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
